@@ -18,7 +18,7 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <h1>Working capital to keep your business moving</h1>
-        <p class="lead">Tell us what you need. We match your business with funding providers and walk you through every offer before you sign.</p>
+        <p class="lead">{{tradeName}} is a business funding broker. We match your business with third-party funding providers and walk you through every offer before you sign.</p>
         <div class="hero-actions">
           <a class="btn" href="#apply">Apply Now</a>
           <a class="btn btn-ghost" href="{{phoneHref}}">Call {{phone}}</a>
@@ -82,8 +82,8 @@
     <div class="wrap apply-grid">
       <div class="apply-intro">
         <h2>Apply for business funding</h2>
-        <p>Applying is free, won’t affect your credit score, and doesn’t commit you to anything.</p>
-        <p>After these two steps, a separate page collects the last verification details funding providers need.</p>
+        <p>Applying is free, requires no hard credit pull to apply, and doesn’t commit you to anything.</p>
+        <p>The third step is a separate page for the verification details funding providers need.</p>
         <p>Prefer to talk? Call <a href="{{phoneHref}}">{{phone}}</a>.</p>
       </div>
 
@@ -91,6 +91,7 @@
         <ol class="progress" aria-label="Application progress">
           <li aria-current="step">Your information</li>
           <li>Business details</li>
+          <li>Verification</li>
         </ol>
 
         <form id="step-1" name="lead-capture" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
@@ -106,7 +107,7 @@
           <div class="consent">
             <input type="checkbox" id="consent" name="consent" value="yes">
             <div>
-              <label for="consent">I agree to receive calls and text messages from Basecamp Capital Group at the phone number provided, including autodialed or prerecorded calls and SMS, regarding business funding options. Consent is not required to receive any service. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help.</label>
+              <label for="consent">I agree to receive calls and text messages from Basecamp Capital Group at the phone number provided, including autodialed or prerecorded calls and SMS, regarding business funding options. Consent is not required to receive any service. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, or HELP for help (or call <span class="nowrap">{{phone}}</span> or email {{email}}).</label>
               <p>See our <a href="/privacy-policy" target="_blank">Privacy Policy</a> and <a href="/terms" target="_blank">Terms &amp; Conditions</a>.</p>
             </div>
           </div>
