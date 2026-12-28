@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{> head}}
+<title>Terms &amp; Conditions | {{tradeName}}</title>
+<meta name="description" content="Website terms and SMS terms for {{legalName}}.">
+<link rel="canonical" href="{{url}}/terms">
+</head>
+<body>
+{{> header}}
+<main id="main" class="page legal">
+  <h1>Terms &amp; Conditions</h1>
+  <p>Last updated {{legalUpdated}}</p>
+  <p>These terms apply to your use of {{url}} and our services. The site is operated by {{legalName}} (“Basecamp,” “we,” “us”), {{location}}. By using the site, you agree to these terms. Our <a href="#sms">SMS terms</a> are below.</p>
+
+  <h2>What we do</h2>
+  <p>We are a broker. We connect businesses with third-party funding providers that offer business funding and working capital, including merchant cash advances, which are purchases of future receivables. We do not fund businesses directly or make funding decisions. We may be paid by a funding provider when a transaction funds.</p>
+
+  <h2>Applications</h2>
+  <ul>
+    <li>Applying is free and does not obligate you to accept an offer.</li>
+    <li>You must be at least 18 and authorized to act for the business you apply for.</li>
+    <li>You agree to give accurate, complete information, and you authorize us to share your application with funding providers so they can evaluate it.</li>
+    <li>Approval, amounts, timing, and terms are set by the funding provider and are not guaranteed. Not all products are available in all states.</li>
+    <li>Any funding is governed by the agreement you sign with the provider. Read it carefully before signing.</li>
+  </ul>
+
+  <h2 id="sms">SMS terms</h2>
+  <div class="callout">
+    <ul>
+      <li><strong>Program:</strong> {{tradeName}} funding messages. If you opt in, we send texts about your application, requested documents, and business funding options.</li>
+      <li><strong>Opting in:</strong> you opt in by checking the consent box on our application form. Consent is not required to receive any service.</li>
+      <li><strong>Frequency:</strong> message frequency varies.</li>
+      <li><strong>Cost:</strong> message and data rates may apply.</li>
+      <li><strong>Opting out:</strong> reply STOP to any message. We’ll send one text to confirm, and then stop.</li>
+      <li><strong>Help:</strong> reply HELP, call <a href="{{phoneHref}}">{{phone}}</a>, or email <a href="{{emailHref}}">{{email}}</a>.</li>
+    </ul>
+  </div>
+  <p>Mobile carriers are not liable for delayed or undelivered messages. Mobile information, SMS opt-in data, and consent will not be shared with or sold to third parties or affiliates for marketing or promotional purposes. See our <a href="/privacy-policy#sms">Privacy Policy</a>.</p>
+
+  <h2>No professional advice</h2>
+  <p>Information on this site is general. It is not legal, tax, or financial advice.</p>
+
+  <h2>Using the site</h2>
+  <p>Do not misuse the site, submit false information, or try to access systems or data without permission. The site’s content belongs to us or our licensors and may not be copied for commercial use without our permission.</p>
+
+  <h2>Disclaimers and liability</h2>
+  <p>The site is provided “as is,” without warranties of any kind. To the extent the law allows, we are not liable for indirect or consequential damages arising from your use of the site, or for the acts or decisions of funding providers.</p>
+
+  <h2>Governing law</h2>
+  <p>Florida law governs these terms, without regard to its conflict-of-law rules.</p>
+
+  <h2>Changes to these terms</h2>
+  <p>We may update these terms. The date at the top shows when they last changed. Using the site after a change means you accept the updated terms.</p>
+
+  <h2>Contact us</h2>
+  <p>{{legalName}}<br>{{location}}<br><a href="{{phoneHref}}">{{phone}}</a><br><a href="{{emailHref}}">{{email}}</a></p>
+</main>
+{{> footer}}
+<script src="/js/common.js"></script>
+</body>
+</html>

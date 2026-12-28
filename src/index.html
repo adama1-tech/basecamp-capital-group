@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{> head}}
+<title>Business Funding from $10K to $2M | {{tradeName}}</title>
+<meta name="description" content="Working capital for small businesses, from $10K to $2M. Same-day decisions and no hard credit pull to apply. Applying is free.">
+<link rel="canonical" href="{{url}}/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{url}}/">
+<meta property="og:title" content="Business Funding from $10K to $2M | {{tradeName}}">
+<meta property="og:description" content="Working capital for small businesses. Same-day decisions and no hard credit pull to apply.">
+</head>
+<body>
+{{> header}}
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1>Working capital to keep your business moving</h1>
+        <p class="lead">Tell us what you need. We match your business with funding providers and walk you through every offer before you sign.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#apply">Apply Now</a>
+          <a class="btn btn-ghost" href="{{phoneHref}}">Call {{phone}}</a>
+        </div>
+        <p class="fine">Free to apply. No obligation to accept an offer.</p>
+      </div>
+      <svg class="route" viewBox="0 0 520 400" role="img" aria-label="A route up a mountain in three stages: apply, decision, funded">
+        <path class="ridge-far" d="M0 292 92 206l58 44 96-118 74 72 62-50 138 128v118H0Z"/>
+        <path class="ridge-mid" d="M0 352 104 262l66 42 92-90 66 48 96-168 96 178v128H0Z"/>
+        <path class="ridge-near" d="M0 400v-24l118-56 104 26 104-62 98-188 96 194v110Z"/>
+        <path class="route-line" pathLength="1" d="M58 364 C120 330 160 352 214 326 S290 300 322 262 S352 214 376 196 S404 134 424 96"/>
+        <g class="camp"><circle cx="58" cy="364" r="7"/><text x="58" y="342">Apply</text></g>
+        <g class="camp"><circle cx="322" cy="262" r="7"/><text x="306" y="250" text-anchor="end">Decision</text></g>
+        <g class="camp camp-top"><circle cx="424" cy="96" r="9"/><text x="424" y="70">Funded</text></g>
+      </svg>
+    </div>
+    <div class="wrap">
+      <dl class="metrics">
+        <div><dt>Funding amounts</dt><dd>$10K–$2M</dd></div>
+        <div><dt>On most applications</dt><dd>Same-Day Decisions</dd></div>
+        <div><dt>To apply</dt><dd>No Hard Credit Pull</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section tint" id="how">
+    <div class="wrap">
+      <h2>How It Works</h2>
+      <ol class="steps">
+        <li>
+          <h3>Apply online</h3>
+          <p>Share your contact and business details, then finish a short verification page. It takes a few minutes.</p>
+        </li>
+        <li>
+          <h3>Send your statements</h3>
+          <p>Right after you apply, we collect your last 3 months of business bank statements by email or phone. Most files get a decision the same day.</p>
+        </li>
+        <li>
+          <h3>Get funded</h3>
+          <p>Review the terms with us, sign electronically, and receive funds as soon as the same or next business day.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="why">
+    <div class="wrap">
+      <h2>Why Choose Us</h2>
+      <div class="cards">
+        <article><h3>Revenue comes first</h3><p>Funding providers look at how your business performs, not only at a credit score.</p></article>
+        <article><h3>Payback that fits cash flow</h3><p>Some options collect a percentage of your sales, so payments follow your revenue.</p></article>
+        <article><h3>Clear terms before you sign</h3><p>We go through the full cost and payback schedule with you, so you know what you’re agreeing to.</p></article>
+        <article><h3>Simple requirements</h3><p>Generally 3+ months in business and $10,000 or more in monthly revenue.</p></article>
+        <article><h3>Most industries welcome</h3><p>Restaurants, retail, construction, trucking, healthcare, e-commerce, and more.</p></article>
+        <article><h3>A person to call</h3><p>Questions at any point? Call <a href="{{phoneHref}}">{{phone}}</a> and talk it through.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint" id="apply">
+    <div class="wrap apply-grid">
+      <div class="apply-intro">
+        <h2>Apply for business funding</h2>
+        <p>Applying is free, won’t affect your credit score, and doesn’t commit you to anything.</p>
+        <p>After these two steps, a separate page collects the last verification details funding providers need.</p>
+        <p>Prefer to talk? Call <a href="{{phoneHref}}">{{phone}}</a>.</p>
+      </div>
+
+      <div class="panel" id="application">
+        <ol class="progress" aria-label="Application progress">
+          <li aria-current="step">Your information</li>
+          <li>Business details</li>
+        </ol>
+
+        <form id="step-1" name="lead-capture" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="lead_id">
+          <p class="trap"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <h3 tabindex="-1">Your information</h3>
+          <div class="fields">
+            <div class="field"><label for="first_name">First Name *</label><input id="first_name" name="first_name" autocomplete="given-name" required></div>
+            <div class="field"><label for="last_name">Last Name *</label><input id="last_name" name="last_name" autocomplete="family-name" required></div>
+            <div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="phone">Phone Number *</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+          </div>
+          <div class="consent">
+            <input type="checkbox" id="consent" name="consent" value="yes">
+            <div>
+              <label for="consent">I agree to receive calls and text messages from Basecamp Capital Group at the phone number provided, including autodialed or prerecorded calls and SMS, regarding business funding options. Consent is not required to receive any service. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help.</label>
+              <p>See our <a href="/privacy-policy" target="_blank">Privacy Policy</a> and <a href="/terms" target="_blank">Terms &amp; Conditions</a>.</p>
+            </div>
+          </div>
+          <button class="btn btn-wide" type="submit">Continue</button>
+        </form>
+
+        <form id="step-2" name="merchant-application" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" hidden>
+          <input type="hidden" name="lead_id">
+          <input type="hidden" name="first_name">
+          <input type="hidden" name="last_name">
+          <input type="hidden" name="phone">
+          <input type="hidden" name="email">
+          <input type="hidden" name="consent">
+          <p class="trap"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <h3 tabindex="-1">Business details</h3>
+          <div class="fields">
+            <div class="field"><label for="business_name">Business Name *</label><input id="business_name" name="business_name" autocomplete="organization" required></div>
+            <div class="field"><label for="industry">Industry *</label>
+              <select id="industry" name="industry" required>
+                <option value="">Select your industry</option>
+                <option>Restaurant / Food Service</option>
+                <option>Retail</option>
+                <option>Construction</option>
+                <option>Healthcare / Medical</option>
+                <option>Trucking / Transportation</option>
+                <option>Auto Repair / Dealership</option>
+                <option>Beauty / Salon / Spa</option>
+                <option>Professional Services</option>
+                <option>Real Estate</option>
+                <option>E-Commerce</option>
+                <option>Manufacturing</option>
+                <option>Other</option>
+              </select></div>
+            <div class="field"><label for="monthly_revenue">Monthly Revenue *</label>
+              <select id="monthly_revenue" name="monthly_revenue" required>
+                <option value="">Select range</option>
+                <option>$10,000 – $25,000</option>
+                <option>$25,000 – $50,000</option>
+                <option>$50,000 – $100,000</option>
+                <option>$100,000 – $250,000</option>
+                <option>$250,000+</option>
+              </select></div>
+            <div class="field"><label for="time_in_business">Time in Business *</label>
+              <select id="time_in_business" name="time_in_business" required>
+                <option value="">Select</option>
+                <option>3 – 6 months</option>
+                <option>6 – 12 months</option>
+                <option>1 – 2 years</option>
+                <option>2 – 5 years</option>
+                <option>5+ years</option>
+              </select></div>
+            <div class="field"><label for="funding_amount">Funding Amount Requested *</label>
+              <select id="funding_amount" name="funding_amount" required>
+                <option value="">Select range</option>
+                <option>$10,000 – $25,000</option>
+                <option>$25,000 – $50,000</option>
+                <option>$50,000 – $100,000</option>
+                <option>$100,000 – $250,000</option>
+                <option>$250,000 – $500,000</option>
+                <option>$500,000 – $1,000,000</option>
+                <option>$1,000,000 – $2,000,000</option>
+              </select></div>
+            <div class="field"><label for="use_of_funds">Use of Funds (optional)</label>
+              <select id="use_of_funds" name="use_of_funds">
+                <option value="">Select</option>
+                <option>Working Capital</option>
+                <option>Inventory</option>
+                <option>Equipment</option>
+                <option>Payroll</option>
+                <option>Expansion</option>
+                <option>Marketing</option>
+                <option>Debt Consolidation</option>
+                <option>Other</option>
+              </select></div>
+          </div>
+          <p class="form-error" role="alert" hidden>We couldn’t send your details. Check your connection and try again, or call <a href="{{phoneHref}}">{{phone}}</a>.</p>
+          <div class="form-actions">
+            <button class="btn btn-ghost" type="button" id="back">Back</button>
+            <button class="btn" type="submit">Save and continue</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap faq-grid">
+      <h2>FAQ</h2>
+      <div class="faq">
+        <details name="faq" open><summary>What do I need to apply?</summary><p>Your contact details, basic business information, and a few verification details on the final page. We collect your last 3 months of business bank statements by email or phone right after you apply. Most options don’t need a business plan or collateral.</p></details>
+        <details name="faq"><summary>Will this affect my credit score?</summary><p>We do not perform a hard credit pull as part of our initial review, so submitting an application does not affect your credit score. Additional review may occur during underwriting, depending on the funding option.</p></details>
+        <details name="faq"><summary>How fast can I get funded?</summary><p>Most applications are reviewed within a few hours of receiving your bank statements. Once you’re approved and contracts are signed, funds are typically deposited the same day or next business day. Timing varies by funding option and bank.</p></details>
+        <details name="faq"><summary>What are the minimum requirements?</summary><p>Generally 3+ months in business and $10,000 or more in monthly revenue. Every application is reviewed individually, and requirements vary by industry, funding amount, and provider.</p></details>
+        <details name="faq"><summary>How does payback work?</summary><p>It depends on the funding option. With a merchant cash advance, a provider purchases a portion of your future receivables, and an agreed amount or percentage of sales is remitted daily or weekly. Your agreement sets out the full terms before you sign.</p></details>
+        <details name="faq"><summary>What industries do you work with?</summary><p>Restaurants, retail, construction, trucking, healthcare, auto repair, beauty, e-commerce, professional services, and more. If your business has consistent revenue, we encourage you to apply.</p></details>
+        <details name="faq"><summary>Is there a cost to apply?</summary><p>No. Applying is free and does not obligate you to accept any offer.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+{{> footer}}
+<script src="/js/common.js"></script>
+<script src="/js/apply.js"></script>
+</body>
+</html>

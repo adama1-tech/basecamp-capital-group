@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{> head}}
+<meta name="robots" content="noindex, nofollow">
+<title>Complete your application | {{tradeName}}</title>
+</head>
+<body>
+{{> header-minimal}}
+
+<main id="main" class="page">
+  <div class="narrow">
+    <div id="view-form" hidden>
+      <h1>One last step</h1>
+      <div class="saved">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#047857" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+        <p>Your contact and business details are already saved. Funding providers need these two numbers to verify you and your business.</p>
+      </div>
+      <form class="panel" id="complete-form" name="complete-application" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" autocomplete="off">
+        <input type="hidden" name="lead_id">
+        <p class="trap"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="fields">
+          <div class="field">
+            <label for="ssn">Social Security Number (SSN) *</label>
+            <input id="ssn" name="ssn" inputmode="numeric" autocomplete="off" placeholder="XXX-XX-XXXX" maxlength="11" aria-describedby="ssn-hint" required>
+            <p class="hint" id="ssn-hint">Submitting this does not trigger a hard credit pull.</p>
+          </div>
+          <div class="field">
+            <label for="business_ein">Business EIN *</label>
+            <input id="business_ein" name="business_ein" inputmode="numeric" autocomplete="off" placeholder="XX-XXXXXXX" maxlength="10" required>
+          </div>
+        </div>
+        <p class="form-error" role="alert" hidden>We couldn’t send your application. Check your connection and try again, or call <a href="{{phoneHref}}">{{phone}}</a>.</p>
+        <button class="btn btn-wide" type="submit">Submit application</button>
+        <p class="after">Rather not enter these online? Call <a href="{{phoneHref}}">{{phone}}</a> and we’ll finish with you by phone. See how we handle your information in our <a href="/privacy-policy" target="_blank">Privacy Policy</a>.</p>
+      </form>
+    </div>
+
+    <div id="view-done" hidden>
+      <h1 tabindex="-1">Application received</h1>
+      <p class="lead">Next, we’ll contact you by email or phone to collect your last 3 months of business bank statements. To speed things up, send them to <a href="{{emailHref}}">{{email}}</a> or call <a href="{{phoneHref}}">{{phone}}</a>.</p>
+      <a class="btn btn-ghost" href="/">Back to home</a>
+    </div>
+
+    <div id="view-missing">
+      <h1>Let’s start with your details</h1>
+      <p class="lead">This page finishes an application you’ve already begun, and this link isn’t connected to one. Start a new application, or call <a href="{{phoneHref}}">{{phone}}</a> if you’ve already sent us your details.</p>
+      <a class="btn" href="/#apply">Start application</a>
+    </div>
+  </div>
+</main>
+
+{{> footer}}
+<script src="/js/common.js"></script>
+<script src="/js/complete.js"></script>
+</body>
+</html>
