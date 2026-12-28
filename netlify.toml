@@ -2,6 +2,9 @@
   command = "node build.mjs"
   publish = "dist"
 
+[build.environment]
+  NODE_VERSION = "22"
+
 # Clean URLs, served directly with HTTP 200.
 [[redirects]]
   from = "/privacy-policy"
