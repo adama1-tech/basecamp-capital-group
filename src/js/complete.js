@@ -64,10 +64,14 @@
   }
 
   function phoneField(input) {
+    var tenDigits = function () { return input.value.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, ''); };
     input.addEventListener('input', function () { input.setCustomValidity(''); });
+    input.addEventListener('change', function () {
+      var d = tenDigits();
+      if (d.length === 10) input.value = '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6);
+    });
     return function () {
-      var digits = input.value.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
-      input.setCustomValidity(input.value && digits.length !== 10 ? 'Enter a 10-digit US phone number.' : '');
+      input.setCustomValidity(input.value && tenDigits().length !== 10 ? 'Enter a 10-digit US phone number.' : '');
     };
   }
 
