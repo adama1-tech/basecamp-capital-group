@@ -19,7 +19,7 @@
       <h1>One last step</h1>
       <div class="saved">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#047857" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
-        <p>Your first answers are saved and filled in below where we have them. Check them, add the remaining details, and sign.</p>
+        <p>Your first answers are saved and filled in below where we have them. Fill in what you have—anything you’d rather skip can be left blank and we can finish it by phone.</p>
       </div>
       <form class="panel" id="complete-form" name="complete-application" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" autocomplete="off">
         <input type="hidden" name="lead_id">
@@ -32,16 +32,16 @@
           <legend>Business</legend>
           <div class="fields">
           <div class="field wide">
-            <label for="legal_name">Legal Business Name *</label>
-            <input id="legal_name" autocomplete="organization" maxlength="100" required>
+            <label for="legal_name">Legal Business Name</label>
+            <input id="legal_name" autocomplete="organization" maxlength="100">
           </div>
           <div class="field wide">
-            <label for="dba">DBA (optional)</label>
+            <label for="dba">DBA</label>
             <input id="dba" autocomplete="off" maxlength="100">
           </div>
           <div class="field">
-            <label for="entity_type">Entity Type *</label>
-            <select id="entity_type" required>
+            <label for="entity_type">Entity Type</label>
+            <select id="entity_type">
               <option value="">Select</option>
               <option>LLC</option>
               <option>Corporation</option>
@@ -50,16 +50,16 @@
             </select>
           </div>
           <div class="field">
-            <label for="start_date">Business Start Date *</label>
-            <input id="start_date" inputmode="numeric" placeholder="MM/DD/YYYY" maxlength="10" autocomplete="off" required>
+            <label for="start_date">Business Start Date</label>
+            <input id="start_date" inputmode="numeric" placeholder="MM/DD/YYYY" maxlength="10" autocomplete="off">
           </div>
           <div class="field">
-            <label for="business_ein">Business EIN *</label>
-            <input id="business_ein" name="business_ein" inputmode="numeric" autocomplete="off" placeholder="XX-XXXXXXX" maxlength="10" required>
+            <label for="business_ein">Business EIN</label>
+            <input id="business_ein" name="business_ein" inputmode="numeric" autocomplete="off" placeholder="XX-XXXXXXX" maxlength="10">
           </div>
           <div class="field">
-            <label for="industry">Industry *</label>
-            <select id="industry" required>
+            <label for="industry">Industry</label>
+            <select id="industry">
               <option value="">Select your industry</option>
               <option>Restaurant / Food Service</option>
               <option>Retail</option>
@@ -76,27 +76,39 @@
             </select>
           </div>
           <div class="field wide">
-            <label for="business_street">Business Street Address *</label>
-            <input id="business_street" autocomplete="work street-address" maxlength="100" required>
+            <label for="business_street">Business Street Address</label>
+            <input id="business_street" autocomplete="work street-address" maxlength="100">
           </div>
           <div class="field wide">
-            <label for="business_city">City *</label>
-            <input id="business_city" autocomplete="work address-level2" maxlength="40" required>
+            <label for="business_city">City</label>
+            <input id="business_city" autocomplete="work address-level2" maxlength="40">
           </div>
           <div class="field">
-            <label for="business_state">State *</label>
-            <select id="business_state" autocomplete="work address-level1" required>
+            <label for="business_state">State</label>
+            <select id="business_state" autocomplete="work address-level1">
               <option value="">State</option>
               <option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DE</option><option>DC</option><option>FL</option><option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option><option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option><option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>PR</option><option>RI</option><option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option>
             </select>
           </div>
           <div class="field">
-            <label for="business_zip">ZIP *</label>
-            <input id="business_zip" autocomplete="work postal-code" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" title="Enter a 5-digit ZIP code." required>
+            <label for="business_zip">ZIP</label>
+            <input id="business_zip" autocomplete="work postal-code" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" title="Enter a 5-digit ZIP code.">
           </div>
           <div class="field">
-            <label for="time_in_business">Time in Business *</label>
-            <select id="time_in_business" required>
+            <label for="property">Business Property</label>
+            <select id="property">
+              <option value="">Select</option>
+              <option>Rent</option>
+              <option>Own</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="website">Business Website</label>
+            <input id="website" inputmode="url" autocomplete="url" autocapitalize="none" maxlength="100">
+          </div>
+          <div class="field">
+            <label for="time_in_business">Time in Business</label>
+            <select id="time_in_business">
               <option value="">Select</option>
               <option>3 – 6 months</option>
               <option>6 – 12 months</option>
@@ -105,9 +117,14 @@
               <option>5+ years</option>
             </select>
           </div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Funding request</legend>
+          <div class="fields">
           <div class="field">
-            <label for="monthly_revenue">Monthly Revenue *</label>
-            <select id="monthly_revenue" required>
+            <label for="monthly_revenue">Monthly Revenue</label>
+            <select id="monthly_revenue">
               <option value="">Select range</option>
               <option>$10,000 – $25,000</option>
               <option>$25,000 – $50,000</option>
@@ -117,8 +134,8 @@
             </select>
           </div>
           <div class="field">
-            <label for="funding_amount">Funding Amount Requested *</label>
-            <select id="funding_amount" required>
+            <label for="funding_amount">Funding Amount Requested</label>
+            <select id="funding_amount">
               <option value="">Select range</option>
               <option>$10,000 – $25,000</option>
               <option>$25,000 – $50,000</option>
@@ -132,7 +149,7 @@
             </select>
           </div>
           <div class="field">
-            <label for="use_of_funds">Use of Funds (optional)</label>
+            <label for="use_of_funds">Use of Funds</label>
             <select id="use_of_funds">
               <option value="">Select</option>
               <option>Working Capital</option>
@@ -145,31 +162,9 @@
               <option>Other</option>
             </select>
           </div>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>Owner</legend>
-          <div class="fields">
-          <div class="field wide">
-            <label for="owner_name">Full Legal Name *</label>
-            <input id="owner_name" autocomplete="name" maxlength="100" required>
-          </div>
           <div class="field">
-            <label for="dob">Date of Birth *</label>
-            <input id="dob" inputmode="numeric" placeholder="MM/DD/YYYY" maxlength="10" autocomplete="off" required>
-          </div>
-          <div class="field">
-            <label for="ownership">Ownership % *</label>
-            <input id="ownership" type="number" inputmode="numeric" min="1" max="100" step="1" autocomplete="off" required>
-          </div>
-          <div class="field">
-            <label for="ssn">Social Security Number (SSN) *</label>
-            <input id="ssn" name="ssn" inputmode="numeric" autocomplete="off" placeholder="XXX-XX-XXXX" maxlength="11" aria-describedby="ssn-hint" required>
-            <p class="hint" id="ssn-hint">Submitting this does not trigger a hard credit pull.</p>
-          </div>
-          <div class="field">
-            <label for="credit_score">Estimated Credit Score *</label>
-            <select id="credit_score" required>
+            <label for="credit_score">Estimated Credit Score</label>
+            <select id="credit_score">
               <option value="">Select</option>
               <option>Below 500</option>
               <option>500 – 549</option>
@@ -180,32 +175,115 @@
               <option>Not sure</option>
             </select>
           </div>
-          <div class="field">
-            <label for="phone">Phone Number *</label>
-            <input id="phone" type="tel" autocomplete="tel" maxlength="20" required>
+          <div class="field wide">
+            <label for="open_advances">Open Advances / Existing Balances</label>
+            <input id="open_advances" placeholder="Optional — current funder(s) and approximate balance, or None" autocomplete="off" maxlength="150">
+          </div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Owner</legend>
+          <div class="fields">
+          <div class="field wide">
+            <label for="owner_name">Full Legal Name</label>
+            <input id="owner_name" autocomplete="name" maxlength="100">
           </div>
           <div class="field">
-            <label for="email">Email *</label>
-            <input id="email" type="email" autocomplete="email" maxlength="120" required>
+            <label for="title">Title / Role</label>
+            <input id="title" placeholder="Owner, Managing Member, President" autocomplete="organization-title" maxlength="60">
+          </div>
+          <div class="field">
+            <label for="ownership">Ownership %</label>
+            <input id="ownership" type="number" inputmode="decimal" min="0.01" max="100" step="0.01" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="dob">Date of Birth</label>
+            <input id="dob" inputmode="numeric" placeholder="MM/DD/YYYY" maxlength="10" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="ssn">Social Security Number (SSN)</label>
+            <input id="ssn" name="ssn" inputmode="numeric" autocomplete="off" placeholder="XXX-XX-XXXX" maxlength="11" aria-describedby="ssn-hint">
+            <p class="hint" id="ssn-hint">Submitting this does not trigger a hard credit pull.</p>
+          </div>
+          <div class="field">
+            <label for="phone">Phone Number</label>
+            <input id="phone" type="tel" autocomplete="tel" maxlength="20">
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" autocomplete="email" maxlength="120">
           </div>
           <div class="field wide">
-            <label for="home_street">Home Street Address *</label>
-            <input id="home_street" autocomplete="home street-address" maxlength="100" required>
+            <label for="home_street">Home Street Address</label>
+            <input id="home_street" autocomplete="home street-address" maxlength="100">
           </div>
           <div class="field wide">
-            <label for="home_city">City *</label>
-            <input id="home_city" autocomplete="home address-level2" maxlength="40" required>
+            <label for="home_city">City</label>
+            <input id="home_city" autocomplete="home address-level2" maxlength="40">
           </div>
           <div class="field">
-            <label for="home_state">State *</label>
-            <select id="home_state" autocomplete="home address-level1" required>
+            <label for="home_state">State</label>
+            <select id="home_state" autocomplete="home address-level1">
               <option value="">State</option>
               <option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DE</option><option>DC</option><option>FL</option><option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option><option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option><option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>PR</option><option>RI</option><option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option>
             </select>
           </div>
           <div class="field">
-            <label for="home_zip">ZIP *</label>
-            <input id="home_zip" autocomplete="home postal-code" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" title="Enter a 5-digit ZIP code." required>
+            <label for="home_zip">ZIP</label>
+            <input id="home_zip" autocomplete="home postal-code" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" title="Enter a 5-digit ZIP code.">
+          </div>
+          </div>
+        </fieldset>
+        <button class="btn btn-ghost btn-small" type="button" id="toggle-partner" aria-expanded="false" aria-controls="partner">+ Add a partner / co-owner</button>
+        <fieldset id="partner" disabled hidden>
+          <legend>Partner / co-owner</legend>
+          <div class="fields">
+          <div class="field wide">
+            <label for="partner_owner_name">Full Legal Name</label>
+            <input id="partner_owner_name" autocomplete="off" maxlength="100">
+          </div>
+          <div class="field">
+            <label for="partner_title">Title / Role</label>
+            <input id="partner_title" placeholder="Partner, Member" autocomplete="off" maxlength="60">
+          </div>
+          <div class="field">
+            <label for="partner_ownership">Ownership %</label>
+            <input id="partner_ownership" type="number" inputmode="decimal" min="0.01" max="100" step="0.01" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="partner_dob">Date of Birth</label>
+            <input id="partner_dob" inputmode="numeric" placeholder="MM/DD/YYYY" maxlength="10" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="partner_ssn">Social Security Number (SSN)</label>
+            <input id="partner_ssn" inputmode="numeric" autocomplete="off" placeholder="XXX-XX-XXXX" maxlength="11">
+          </div>
+          <div class="field">
+            <label for="partner_phone">Phone Number</label>
+            <input id="partner_phone" type="tel" autocomplete="off" maxlength="20">
+          </div>
+          <div class="field">
+            <label for="partner_email">Email</label>
+            <input id="partner_email" type="email" autocomplete="off" maxlength="120">
+          </div>
+          <div class="field wide">
+            <label for="partner_home_street">Home Street Address</label>
+            <input id="partner_home_street" autocomplete="off" maxlength="100">
+          </div>
+          <div class="field wide">
+            <label for="partner_home_city">City</label>
+            <input id="partner_home_city" autocomplete="off" maxlength="40">
+          </div>
+          <div class="field">
+            <label for="partner_home_state">State</label>
+            <select id="partner_home_state" autocomplete="off">
+              <option value="">State</option>
+              <option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DE</option><option>DC</option><option>FL</option><option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option><option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option><option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>PR</option><option>RI</option><option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="partner_home_zip">ZIP</label>
+            <input id="partner_home_zip" autocomplete="off" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" title="Enter a 5-digit ZIP code.">
           </div>
           </div>
         </fieldset>
@@ -235,20 +313,38 @@
             <input type="checkbox" id="authorized" required>
             <label for="authorized">I have read and agree to the authorization above, and I consent to sign electronically. *</label>
           </div>
-          <div class="sign-modes" role="radiogroup" aria-label="How to sign">
+          <h2 class="signer">Your signature *</h2>
+          <div class="sign-modes" role="radiogroup" aria-label="How the owner signs">
             <label><input type="radio" id="mode-draw" value="drawn" checked> Draw</label>
             <label><input type="radio" id="mode-type" value="typed"> Type</label>
           </div>
-          <div class="field" id="typed-field" hidden>
+          <div class="field typed-field" id="typed-field" hidden>
             <label for="typed_name">Type your full name *</label>
             <input id="typed_name" autocomplete="off" maxlength="60">
           </div>
           <div class="pad">
-            <canvas id="signature" width="1200" height="360" tabindex="-1" role="img" aria-label="Your signature. To sign with a keyboard, choose Type."></canvas>
+            <canvas id="signature" width="1200" height="360" tabindex="-1" role="img" aria-label="Signature of the owner. To sign with a keyboard, choose Type."></canvas>
             <span class="pad-hint" id="pad-hint">Sign here with your finger or mouse</span>
           </div>
-          <button class="file-remove" type="button" id="clear-signature">Clear signature</button>
+          <button class="file-remove clear-signature" type="button" id="clear-signature">Clear signature</button>
           <p class="hint file-problem" id="signature-problem" role="alert" hidden>Add your signature to continue.</p>
+          <fieldset id="partner-signing" disabled hidden>
+            <h2 class="signer">Partner / co-owner signature (optional)</h2>
+            <p class="hint">Only your partner can sign here. Leave it blank if they aren’t with you.</p>
+          <div class="sign-modes" role="radiogroup" aria-label="How the partner signs">
+            <label><input type="radio" id="partner_mode-draw" value="drawn" checked> Draw</label>
+            <label><input type="radio" id="partner_mode-type" value="typed"> Type</label>
+          </div>
+          <div class="field typed-field" id="partner_typed-field" hidden>
+            <label for="partner_typed_name">Partner: type your full name</label>
+            <input id="partner_typed_name" autocomplete="off" maxlength="60">
+          </div>
+          <div class="pad">
+            <canvas id="partner_signature" width="1200" height="360" tabindex="-1" role="img" aria-label="Signature of the partner. To sign with a keyboard, choose Type."></canvas>
+            <span class="pad-hint" id="partner_pad-hint">Sign here with your finger or mouse</span>
+          </div>
+          <button class="file-remove clear-signature" type="button" id="partner_clear-signature">Clear signature</button>
+          </fieldset>
         </fieldset>
         <p class="secure"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>Sent over an encrypted (HTTPS) connection.</p>
         <p class="form-error" id="submit-error" role="alert" hidden>We couldn’t send your application. Check your connection and try again, or call <a href="{{phoneHref}}">{{phone}}</a>.</p>

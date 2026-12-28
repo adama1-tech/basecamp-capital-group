@@ -1,5 +1,6 @@
 // Turns a finished Step 3 into two signed PDFs in the private bucket: a full copy, and a copy
-// for submissions with the phone, email and monthly revenue left blank.
+// for submissions with phones, emails and monthly revenue left blank. Applicants may skip any
+// detail, so only the lead_id, authorization and owner's signature are required.
 // These requests carry SSNs and birth dates: never log the request or its fields.
 import { BUCKET, UUID, openBucket, reply } from '../lib/storage.js';
 import { applicationPdf, printable } from '../lib/application-pdf.js';
@@ -17,43 +18,65 @@ const date = (text) => {
   const at = new Date(Date.UTC(y, m - 1, d));
   return at.getUTCDate() === +d && at.getUTCMonth() === m - 1 && +y > 1800 && at <= new Date();
 };
-// name: [label, longest allowed, optional?, extra check]
-const FIELDS = {
-  legal_name: ['Legal business name', 100],
-  dba: ['DBA', 100, true],
-  entity_type: ['Entity type', 40],
-  start_date: ['Business start date', 10, false, date],
-  time_in_business: ['Time in business', 40],
-  industry: ['Industry', 60],
-  ein: ['EIN', 10, false, (v) => /^\d{2}-\d{7}$/.test(v)],
-  business_address: ['Business address', 160],
-  funding_amount: ['Amount requested', 60],
-  use_of_funds: ['Use of funds', 60, true],
-  monthly_revenue: ['Monthly revenue', 60],
-  credit_score: ['Credit score', 40],
+// name: [label, longest allowed, check when filled in]
+const PERSON = {
   owner_name: ['Full name', 100],
-  ownership: ['Ownership', 5, false, (v) => /^\d{1,3}%$/.test(v) && parseInt(v, 10) >= 1 && parseInt(v, 10) <= 100],
-  dob: ['Date of birth', 10, false, date],
-  ssn: ['SSN', 11, false, (v) => /^\d{3}-\d{2}-\d{4}$/.test(v)],
-  phone: ['Phone', 20, false, (v) => v.replace(/\D/g, '').length >= 10],
-  email: ['Email', 120, false, (v) => /^\S+@\S+\.\S+$/.test(v)],
+  title: ['Title / Role', 60],
+  ownership: ['Ownership', 7, (v) => /^\d{1,3}(\.\d{1,2})?%$/.test(v) && parseFloat(v) > 0 && parseFloat(v) <= 100],
+  dob: ['Date of birth', 10, date],
+  ssn: ['SSN', 11, (v) => /^\d{3}-\d{2}-\d{4}$/.test(v)],
+  phone: ['Phone', 20, (v) => v.replace(/\D/g, '').length >= 10],
+  email: ['Email', 120, (v) => /^\S+@\S+\.\S+$/.test(v)],
   home_address: ['Home address', 160],
 };
+const FIELDS = {
+  legal_name: ['Legal business name', 100],
+  dba: ['DBA', 100],
+  entity_type: ['Entity type', 40],
+  start_date: ['Business start date', 10, date],
+  time_in_business: ['Time in business', 40],
+  industry: ['Industry', 60],
+  ein: ['EIN', 10, (v) => /^\d{2}-\d{7}$/.test(v)],
+  business_address: ['Business address', 160],
+  property: ['Business property', 10],
+  website: ['Business website', 100],
+  funding_amount: ['Amount requested', 60],
+  use_of_funds: ['Use of funds', 60],
+  monthly_revenue: ['Monthly revenue', 60],
+  credit_score: ['Credit score', 40],
+  open_advances: ['Open advances', 150],
+  ...PERSON,
+};
+const SIGNER = { printed: ['Typed signature', 60] };
 
-async function readFields(input) {
+class Invalid extends Error {}
+
+function readFields(input, spec, prefix = '') {
   const fields = {};
-  for (const [name, [label, longest, optional, valid]] of Object.entries(FIELDS)) {
+  for (const [name, [label, longest, valid]] of Object.entries(spec)) {
     const raw = input?.[name] ?? '';
-    if (typeof raw !== 'string') return { error: `Check the ${label} field.` };
-    const text = raw.replace(/\s+/g, ' ').trim();
-    if ((!text && !optional) || text.length > longest || (text && valid && !valid(text))) {
-      return { error: `Check the ${label} field.` };
+    const text = typeof raw === 'string' ? raw.replace(/\s+/g, ' ').trim() : null;
+    if (text === null || text.length > longest || (text && valid && !valid(text))) {
+      throw new Invalid(`Check the ${prefix}${label} field.`);
     }
-    fields[name] = await printable(text);
-    if (fields[name] === null) return { error: `Use English letters in the ${label} field.` };
+    fields[name] = printable(text);
+    if (fields[name] === null) throw new Invalid(`Use English letters in the ${prefix}${label} field.`);
   }
-  return { fields };
+  return fields;
 }
+
+// The partner's section and signature are optional. Nothing filled in means no partner.
+function readPartner(input) {
+  if (!input) return null;
+  const fields = readFields(input.fields, PERSON, 'partner’s ');
+  const signature = input.signature ? readSignature(input.signature) : null;
+  if (input.signature && !signature) throw new Invalid('Add the partner’s signature again.');
+  if (!signature && !Object.values(fields).some(Boolean)) return null;
+  const { printed } = readFields({ printed: input.signer_name }, SIGNER, 'partner’s ');
+  return { fields, signature, printedName: fields.owner_name || printed, method: method(input) };
+}
+
+const method = (input) => (input.method === 'typed' ? 'typed' : 'drawn');
 
 // A PNG of a sensible size, read from its header before anything decodes it.
 function readSignature(dataUrl) {
@@ -75,8 +98,15 @@ export default async (req, context) => {
   if (input.authorized !== true) return reply(400, { error: 'Check the authorization box to sign.' });
   const signature = readSignature(input.signature);
   if (!signature) return reply(400, { error: 'Add your signature again.' });
-  const { fields, error } = await readFields(input.fields);
-  if (error) return reply(400, { error });
+  let fields, partner, printedName;
+  try {
+    fields = readFields(input.fields, FIELDS);
+    partner = readPartner(input.partner);
+    printedName = fields.owner_name || readFields({ printed: input.signer_name }, SIGNER).printed;
+  } catch (e) {
+    if (e instanceof Invalid) return reply(400, { error: e.message });
+    throw e;
+  }
 
   const bucket = openBucket();
   if (!bucket) return reply(503, { error: 'Signing is unavailable.' });
@@ -90,15 +120,15 @@ export default async (req, context) => {
     signedEt: eastern(signedAt, { dateStyle: 'long', timeStyle: 'long' }).replace(/\s+/g, ' '),
     dateEt: eastern(signedAt, { month: '2-digit', day: '2-digit', year: 'numeric' }),
     ip: context?.ip || 'unavailable',
-    method: input.method === 'typed' ? 'typed' : 'drawn',
+    method: method(input) + (partner?.signature ? `, partner ${partner.method}` : ''),
     userAgent: (req.headers.get('user-agent') || 'unavailable').replace(/[^\x20-\x7e]/g, '').slice(0, 220),
   };
 
   let copies;
   try {
     copies = await Promise.all([
-      applicationPdf({ fields, signature, audit }),
-      applicationPdf({ fields, signature, audit, blank: WITHHELD }),
+      applicationPdf({ fields, signature, printedName, partner, audit }),
+      applicationPdf({ fields, signature, printedName, partner, audit, blank: WITHHELD }),
     ]);
   } catch (e) {
     console.error('Could not build a signed application:', e.name);
