@@ -19,7 +19,7 @@
       <h1>One last step</h1>
       <div class="saved">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#047857" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
-        <p>Your first answers are saved and filled in below where we have them. Fill in what you have—anything you’d rather skip can be left blank and we can finish it by phone.</p>
+        <p>Your first answers are saved and filled in below where we have them. Fill in everything you can—we’ll help you finish anything else by phone.</p>
       </div>
       <form class="panel" id="complete-form" name="complete-application" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" autocomplete="off">
         <input type="hidden" name="lead_id">
@@ -36,7 +36,7 @@
             <input id="legal_name" autocomplete="organization" maxlength="100">
           </div>
           <div class="field wide">
-            <label for="dba">DBA</label>
+            <label for="dba">DBA / Trade Name (optional)</label>
             <input id="dba" autocomplete="off" maxlength="100">
           </div>
           <div class="field">
@@ -103,7 +103,7 @@
             </select>
           </div>
           <div class="field">
-            <label for="website">Business Website</label>
+            <label for="website">Business Website (optional)</label>
             <input id="website" inputmode="url" autocomplete="url" autocapitalize="none" maxlength="100">
           </div>
           <div class="field">
@@ -176,8 +176,8 @@
             </select>
           </div>
           <div class="field wide">
-            <label for="open_advances">Open Advances / Existing Balances</label>
-            <input id="open_advances" placeholder="Optional — current funder(s) and approximate balance, or None" autocomplete="off" maxlength="150">
+            <label for="open_advances">Open Advances / Existing Balances (optional)</label>
+            <input id="open_advances" placeholder="Current funder(s) and approximate balance" autocomplete="off" maxlength="150">
           </div>
           </div>
         </fieldset>
@@ -234,9 +234,9 @@
           </div>
           </div>
         </fieldset>
-        <button class="btn btn-ghost btn-small" type="button" id="toggle-partner" aria-expanded="false" aria-controls="partner">+ Add a partner / co-owner</button>
+        <button class="btn btn-ghost btn-small" type="button" id="toggle-partner" aria-expanded="false" aria-controls="partner">+ Add a partner / co-owner (optional)</button>
         <fieldset id="partner" disabled hidden>
-          <legend>Partner / co-owner</legend>
+          <legend>Partner / co-owner (optional)</legend>
           <div class="fields">
           <div class="field wide">
             <label for="partner_owner_name">Full Legal Name</label>
@@ -288,7 +288,7 @@
           </div>
         </fieldset>
         <div class="uploads" role="group" aria-labelledby="statements-label" aria-describedby="statements-hint">
-          <p class="uploads-label" id="statements-label">Last 3 Months of Business Bank Statements (optional)</p>
+          <p class="uploads-label" id="statements-label">Last 3 Months of Business Bank Statements</p>
           <p class="hint" id="statements-hint">Upload PDFs now to speed up review, or skip and send them by email or phone after submitting.</p>
           <input class="file-input" id="statements" type="file" accept="application/pdf,.pdf" multiple aria-labelledby="statements-label" aria-describedby="statements-hint">
           <label class="btn btn-ghost" id="choose-files" for="statements">Choose PDFs</label>

@@ -190,7 +190,7 @@
   /* Partner. While hidden, the section is disabled, so it is neither checked nor sent. */
   function showPartner(on) {
     ['partner', 'partner-signing'].forEach(function (id) { $(id).hidden = $(id).disabled = !on; });
-    $('toggle-partner').textContent = on ? 'Remove partner / co-owner' : '+ Add a partner / co-owner';
+    $('toggle-partner').textContent = on ? 'Remove partner / co-owner' : '+ Add a partner / co-owner (optional)';
     $('toggle-partner').setAttribute('aria-expanded', String(on));
   }
   function partnerFields() { return person('partner_'); }
