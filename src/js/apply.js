@@ -79,7 +79,7 @@
     ['first_name', 'last_name', 'email'].forEach(function (name) {
       step1.elements[name].value = step1.elements[name].value.trim();
     });
-    phone.setCustomValidity(phone.value && phoneDigits().length !== 10 ? 'Enter a 10-digit US phone number.' : '');
+    phone.setCustomValidity(phone.value && phoneDigits().length !== 10 ? 'Enter a 10-digit phone number.' : '');
     contactError.hidden = true;
     if (!step1.reportValidity()) return;
     // A first name and one way to reach them is enough. Everything else may be empty.
