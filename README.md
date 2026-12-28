@@ -18,7 +18,7 @@ Each step is its own Netlify Forms submission. Match them by `lead_id`.
 | 2. Business details | `/` | `merchant-application` |
 | 3. Final details | `/complete-application` | `complete-application` |
 
-Step 3 also records `uploaded_statements`: the storage paths of any bank statements, or `none`.
+Step 3 also records `uploaded_statements`: the storage paths of any bank statements, or `none`. `statements_link` opens the bucket in Supabase after sign-in.
 
 ## Bank statement uploads
 

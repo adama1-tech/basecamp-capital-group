@@ -66,5 +66,10 @@ export default async (req) => {
     console.error('Supabase refused an upload link:', failed.error.message);
     return reply(502, { error: 'Uploads are unavailable.' });
   }
-  return reply(200, { uploads: results.map(({ data }) => ({ path: data.path, url: data.signedUrl })) });
+  // Where Basecamp opens the files. It needs a Supabase sign-in, so it is safe to email.
+  const project = new URL(SUPABASE_URL).hostname.split('.')[0];
+  return reply(200, {
+    uploads: results.map(({ data }) => ({ path: data.path, url: data.signedUrl })),
+    link: `https://supabase.com/dashboard/project/${project}/storage/files/buckets/${BUCKET}`,
+  });
 };
