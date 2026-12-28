@@ -188,7 +188,7 @@ legend { margin-bottom: 18px; padding: 0; color: var(--ink); font-size: 1.25rem;
 .sign-modes label:has(:checked) { border-color: var(--accent-dark); background: #ECFDF5; }
 .sign-modes input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent-dark); }
 .typed-field { margin-bottom: 14px; }
-#toggle-partner { margin-bottom: 28px; }
+#toggle-partner { max-width: 100%; margin-bottom: 28px; white-space: normal; }
 #partner-signing { margin: 24px 0 0; }
 .signer { margin-bottom: 12px; font-size: 1.0625rem; font-weight: 600; letter-spacing: 0; }
 #partner-signing .hint { margin: -6px 0 12px; }

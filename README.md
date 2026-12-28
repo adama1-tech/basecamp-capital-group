@@ -20,6 +20,8 @@ Each step is its own Netlify Forms submission. Match them by `lead_id`.
 
 Step 3 also records `uploaded_statements`: the storage paths of any bank statements, or `none`. `statements_link` opens the bucket in Supabase after sign-in.
 
+Step 1 needs a first name and either a phone number or an email. Step 2 needs nothing. Step 3 needs the authorization checkbox and the owner's signature. Formats are checked only when a field is filled in.
+
 ## Bank statement uploads
 
 Step 3 can send PDFs straight to a private Supabase bucket. Netlify only hands out the upload links (`netlify/functions/statement-upload-url.js`). Set this up once:

@@ -4,6 +4,7 @@
   var step2 = document.getElementById('step-2');
   var progress = document.querySelectorAll('.progress li');
   var error = step2.querySelector('.form-error');
+  var contactError = document.getElementById('contact-error');
   var KEY = 'bcg_lead_id';
   var SAVE_WAIT_MS = 5000;
   var savedLead = ''; // the Step 1 answers Netlify has accepted
@@ -42,6 +43,9 @@
   var phone = step1.elements.phone;
   function phoneDigits() { return phone.value.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, ''); }
   phone.addEventListener('input', function () { phone.setCustomValidity(''); });
+  [phone, step1.elements.email].forEach(function (input) {
+    input.addEventListener('input', function () { contactError.hidden = true; });
+  });
   phone.addEventListener('change', function () {
     var d = phoneDigits();
     if (d.length === 10) phone.value = '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6);
@@ -76,7 +80,14 @@
       step1.elements[name].value = step1.elements[name].value.trim();
     });
     phone.setCustomValidity(phone.value && phoneDigits().length !== 10 ? 'Enter a 10-digit US phone number.' : '');
+    contactError.hidden = true;
     if (!step1.reportValidity()) return;
+    // A first name and one way to reach them is enough. Everything else may be empty.
+    if (!phone.value.trim() && !step1.elements.email.value) {
+      contactError.hidden = false;
+      phone.focus();
+      return;
+    }
 
     var button = step1.querySelector('[type=submit]');
     setBusy(button, true, 'Saving…');
