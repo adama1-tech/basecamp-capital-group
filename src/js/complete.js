@@ -1,7 +1,7 @@
 // Step 3: final details, saved to Netlify Forms with the lead_id from Steps 1 and 2.
 // Order on submit: bank statements go to private storage, then the server creates the signed
 // PDFs, then the Netlify form records where everything is. Fields without a `name` (birth date,
-// addresses, signature) go only into the PDFs, never into Netlify Forms or its email alerts.
+// addresses, signatures, partner) go only into the PDFs, never into Netlify Forms or its email alerts.
 (function () {
   var MAX_FILES = 6;
   var MAX_BYTES = 25 * 1024 * 1024;
@@ -63,6 +63,14 @@
     };
   }
 
+  function phoneField(input) {
+    input.addEventListener('input', function () { input.setCustomValidity(''); });
+    return function () {
+      var digits = input.value.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+      input.setCustomValidity(input.value && digits.length !== 10 ? 'Enter a 10-digit US phone number.' : '');
+    };
+  }
+
   /* ID numbers */
   function idNumber(input, dashes, message) {
     var digits = function () { return input.value.replace(/\D/g, ''); };
@@ -77,106 +85,148 @@
     idNumber(form.elements.business_ein, [/^(\d{2})(\d{7})$/, '$1-$2'], 'Enter all 9 digits of your EIN.'),
     dateField($('start_date'), 0, 'Enter the date your business started, as MM/DD/YYYY.'),
     dateField($('dob'), 18, 'Enter your date of birth as MM/DD/YYYY. You must be at least 18.'),
-    function () {
-      var digits = $('phone').value.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
-      $('phone').setCustomValidity($('phone').value && digits.length !== 10 ? 'Enter a 10-digit US phone number.' : '');
-    }
+    phoneField($('phone')),
+    idNumber($('partner_ssn'), [/^(\d{3})(\d{2})(\d{4})$/, '$1-$2-$3'], 'Enter all 9 digits of the SSN.'),
+    dateField($('partner_dob'), 18, 'Enter the date of birth as MM/DD/YYYY. Your partner must be at least 18.'),
+    phoneField($('partner_phone'))
   ];
 
-  $('phone').addEventListener('input', function () { $('phone').setCustomValidity(''); });
+  /* Signatures: one pad for the owner, one for an optional partner ('partner_' IDs) */
+  function signaturePad(prefix) {
+    var el = function (id) { return $(prefix + id); };
+    var canvas = el('signature');
+    var pen = canvas.getContext('2d');
+    var inkLength = 0; // how far the pen has travelled, so a stray dot doesn't count
+    var lastPoint = null;
 
-  /* Signature */
-  var canvas = $('signature');
-  var pen = canvas.getContext('2d');
-  var inkLength = 0; // how far the pen has travelled, so a stray dot doesn't count
-  var lastPoint = null;
+    function typing() { return el('mode-type').checked; }
+    function signed() { return typing() ? el('typed_name').value.trim().length > 1 : inkLength > 120; }
+    function changed() { if (!prefix) $('signature-problem').hidden = true; }
+    function clear() {
+      pen.clearRect(0, 0, canvas.width, canvas.height);
+      inkLength = 0;
+      lastPoint = null;
+      el('pad-hint').hidden = typing();
+    }
+    function drawTyped() {
+      clear();
+      var name = el('typed_name').value.trim();
+      var size = 170;
+      var font = function () { return 'italic ' + size + 'px "Snell Roundhand", "Segoe Script", "Brush Script MT", "Dancing Script", cursive'; };
+      pen.fillStyle = '#0F172A';
+      pen.textBaseline = 'middle';
+      pen.font = font();
+      size = Math.min(size, size * 1080 / Math.max(pen.measureText(name).width, 1));
+      pen.font = font();
+      pen.fillText(name, 50, canvas.height / 2);
+    }
+    function setMode(typed) {
+      el('mode-type').checked = typed;
+      el('mode-draw').checked = !typed;
+      el('typed-field').hidden = !typed;
+      canvas.classList.toggle('typed', typed);
+      changed();
+      // Not for a partner: only they should enter their signature.
+      if (typed && !prefix && !el('typed_name').value) el('typed_name').value = el('owner_name').value.trim().slice(0, 60);
+      if (typed) drawTyped(); else clear();
+    }
+    function point(e) {
+      var box = canvas.getBoundingClientRect();
+      return { x: (e.clientX - box.left) * canvas.width / box.width, y: (e.clientY - box.top) * canvas.height / box.height };
+    }
+    canvas.addEventListener('pointerdown', function (e) {
+      if (typing() || busy || !e.isPrimary) return;
+      e.preventDefault();
+      try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ }
+      lastPoint = point(e);
+      el('pad-hint').hidden = true;
+      changed();
+    });
+    canvas.addEventListener('pointermove', function (e) {
+      if (!lastPoint || !e.isPrimary) return;
+      var next = point(e);
+      pen.strokeStyle = '#0F172A';
+      pen.lineWidth = 7;
+      pen.lineCap = pen.lineJoin = 'round';
+      pen.beginPath();
+      pen.moveTo(lastPoint.x, lastPoint.y);
+      pen.lineTo(next.x, next.y);
+      pen.stroke();
+      inkLength += Math.hypot(next.x - lastPoint.x, next.y - lastPoint.y);
+      lastPoint = next;
+    });
+    ['pointerup', 'pointercancel'].forEach(function (type) {
+      canvas.addEventListener(type, function () { lastPoint = null; });
+    });
+    el('mode-draw').addEventListener('change', function () { setMode(false); });
+    el('mode-type').addEventListener('change', function () { setMode(true); });
+    el('typed_name').addEventListener('input', function () { changed(); drawTyped(); });
+    el('clear-signature').addEventListener('click', function () {
+      if (busy) return;
+      el('typed_name').value = '';
+      clear();
+    });
 
-  function typing() { return $('mode-type').checked; }
-  function hasSignature() { return typing() ? $('typed_name').value.trim().length > 1 : inkLength > 120; }
-  function clearSignature() {
-    pen.clearRect(0, 0, canvas.width, canvas.height);
-    inkLength = 0;
-    lastPoint = null;
-    $('pad-hint').hidden = typing();
+    return {
+      typing: typing,
+      signed: signed,
+      reset: function () { setMode(false); },
+      data: function () {
+        return {
+          signature: signed() ? canvas.toDataURL('image/png') : '',
+          method: typing() ? 'typed' : 'drawn',
+          signer_name: typing() ? el('typed_name').value.trim() : ''
+        };
+      }
+    };
   }
-  function drawTyped() {
-    clearSignature();
-    var name = $('typed_name').value.trim();
-    var size = 170;
-    var font = function () { return 'italic ' + size + 'px "Snell Roundhand", "Segoe Script", "Brush Script MT", "Dancing Script", cursive'; };
-    pen.fillStyle = '#0F172A';
-    pen.textBaseline = 'middle';
-    pen.font = font();
-    size = Math.min(size, size * 1080 / Math.max(pen.measureText(name).width, 1));
-    pen.font = font();
-    pen.fillText(name, 50, canvas.height / 2);
+  var ownerPad = signaturePad('');
+  var partnerPad = signaturePad('partner_');
+
+  /* Partner. While hidden, the section is disabled, so it is neither checked nor sent. */
+  function showPartner(on) {
+    ['partner', 'partner-signing'].forEach(function (id) { $(id).hidden = $(id).disabled = !on; });
+    $('toggle-partner').textContent = on ? 'Remove partner / co-owner' : '+ Add a partner / co-owner';
+    $('toggle-partner').setAttribute('aria-expanded', String(on));
   }
-  function setMode(typed) {
-    $('mode-type').checked = typed;
-    $('mode-draw').checked = !typed;
-    $('typed-field').hidden = !typed;
-    canvas.classList.toggle('typed', typed);
-    $('signature-problem').hidden = true;
-    if (typed && !$('typed_name').value) $('typed_name').value = $('owner_name').value.trim();
-    if (typed) drawTyped(); else clearSignature();
+  function partnerFields() { return person('partner_'); }
+  function partnerStarted() {
+    var fields = partnerFields();
+    return partnerPad.signed() || Object.keys(fields).some(function (key) { return fields[key]; });
   }
-  function point(e) {
-    var box = canvas.getBoundingClientRect();
-    return { x: (e.clientX - box.left) * canvas.width / box.width, y: (e.clientY - box.top) * canvas.height / box.height };
-  }
-  canvas.addEventListener('pointerdown', function (e) {
-    if (typing() || busy || !e.isPrimary) return;
-    e.preventDefault();
-    try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ }
-    lastPoint = point(e);
-    $('pad-hint').hidden = true;
-    $('signature-problem').hidden = true;
-  });
-  canvas.addEventListener('pointermove', function (e) {
-    if (!lastPoint || !e.isPrimary) return;
-    var next = point(e);
-    pen.strokeStyle = '#0F172A';
-    pen.lineWidth = 7;
-    pen.lineCap = pen.lineJoin = 'round';
-    pen.beginPath();
-    pen.moveTo(lastPoint.x, lastPoint.y);
-    pen.lineTo(next.x, next.y);
-    pen.stroke();
-    inkLength += Math.hypot(next.x - lastPoint.x, next.y - lastPoint.y);
-    lastPoint = next;
-  });
-  ['pointerup', 'pointercancel'].forEach(function (type) {
-    canvas.addEventListener(type, function () { lastPoint = null; });
-  });
-  $('mode-draw').addEventListener('change', function () { setMode(false); });
-  $('mode-type').addEventListener('change', function () { setMode(true); });
-  $('typed_name').addEventListener('input', function () { $('signature-problem').hidden = true; drawTyped(); });
-  $('clear-signature').addEventListener('click', function () {
-    if (busy) return;
-    $('typed_name').value = '';
-    clearSignature();
+  $('toggle-partner').addEventListener('click', function () { if (!busy) showPartner($('partner').hidden); });
+  $('ownership').addEventListener('change', function () {
+    var share = parseFloat($('ownership').value);
+    if (share > 0 && share < 100) showPartner(true);
+    else if (!partnerStarted()) showPartner(false);
   });
 
+  // Skipped parts are left out, so an empty address stays empty.
   function address(prefix) {
-    return $(prefix + '_street').value.trim() + ', ' + $(prefix + '_city').value.trim() + ', ' +
-      $(prefix + '_state').value + ' ' + $(prefix + '_zip').value.trim();
+    var part = function (id) { return $(prefix + id).value.trim(); };
+    return [part('_street'), part('_city'), (part('_state') + ' ' + part('_zip')).trim()].filter(Boolean).join(', ');
+  }
+  function person(prefix) {
+    var fields = { home_address: address(prefix + 'home') };
+    ['owner_name', 'title', 'dob', 'ssn', 'phone', 'email']
+      .forEach(function (id) { fields[id] = $(prefix + id).value.trim(); });
+    var share = $(prefix + 'ownership').value;
+    fields.ownership = share ? Number(share) + '%' : '';
+    return fields;
   }
   function application() {
-    var fields = {};
-    ['legal_name', 'dba', 'entity_type', 'start_date', 'time_in_business', 'industry', 'funding_amount', 'use_of_funds',
-      'monthly_revenue', 'credit_score', 'owner_name', 'dob', 'ssn', 'phone', 'email']
+    var fields = person('');
+    ['legal_name', 'dba', 'entity_type', 'start_date', 'time_in_business', 'industry', 'property', 'website',
+      'funding_amount', 'use_of_funds', 'monthly_revenue', 'credit_score', 'open_advances']
       .forEach(function (id) { fields[id] = $(id).value.trim(); });
     fields.ein = $('business_ein').value.trim();
-    fields.ownership = Number($('ownership').value) + '%';
     fields.business_address = address('business');
-    fields.home_address = address('home');
-    return JSON.stringify({
+    return JSON.stringify(Object.assign(ownerPad.data(), {
       lead_id: leadId,
       authorized: $('authorized').checked,
-      method: typing() ? 'typed' : 'drawn',
-      signature: canvas.toDataURL('image/png'),
-      fields: fields
-    });
+      fields: fields,
+      partner: $('partner').hidden || !partnerStarted() ? null : Object.assign(partnerPad.data(), { fields: partnerFields() })
+    }));
   }
 
   // Creates both signed PDFs. Rejects unless the server has stored them. If only the form
@@ -349,10 +399,10 @@
     if (busy) return;
     checks.forEach(function (check) { check(); });
     if (!form.reportValidity()) return;
-    $('signature-problem').hidden = hasSignature();
-    if (!hasSignature()) {
+    $('signature-problem').hidden = ownerPad.signed();
+    if (!ownerPad.signed()) {
       $('signature-problem').scrollIntoView({ block: 'center' });
-      if (typing()) $('typed_name').focus({ preventScroll: true });
+      if (ownerPad.typing()) $('typed_name').focus({ preventScroll: true });
       return;
     }
     var body = application();
@@ -392,7 +442,9 @@
       sessionStorage.removeItem('bcg_answers');
     } catch (e) { /* storage blocked */ }
     form.reset();
-    setMode(false);
+    ownerPad.reset();
+    partnerPad.reset();
+    showPartner(false);
     signed = null;
     files = [];
     showDone(withFiles);

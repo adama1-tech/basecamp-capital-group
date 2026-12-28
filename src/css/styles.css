@@ -182,12 +182,16 @@ legend { margin-bottom: 18px; padding: 0; color: var(--ink); font-size: 1.25rem;
 .authorization { margin-bottom: 20px; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--tint); font-size: 0.875rem; }
 .authorization p + p { margin-top: 10px; }
 .page .consent { color: var(--ink); font-size: 0.9063rem; }
-#clear-signature { padding: 0; }
+.clear-signature { padding: 0; }
 .sign-modes { display: flex; gap: 10px; margin-bottom: 14px; }
 .sign-modes label { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 14px; border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); font-weight: 500; cursor: pointer; }
 .sign-modes label:has(:checked) { border-color: var(--accent-dark); background: #ECFDF5; }
 .sign-modes input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent-dark); }
-#typed-field { margin-bottom: 14px; }
+.typed-field { margin-bottom: 14px; }
+#toggle-partner { margin-bottom: 28px; }
+#partner-signing { margin: 24px 0 0; }
+.signer { margin-bottom: 12px; font-size: 1.0625rem; font-weight: 600; letter-spacing: 0; }
+#partner-signing .hint { margin: -6px 0 12px; }
 .pad { position: relative; border: 1px solid var(--field); border-radius: var(--radius); background: #fff; }
 .pad::after { content: ''; position: absolute; right: 24px; bottom: 22%; left: 24px; border-bottom: 1px solid var(--line); pointer-events: none; }
 .pad canvas { display: block; width: 100%; height: auto; cursor: crosshair; touch-action: none; }

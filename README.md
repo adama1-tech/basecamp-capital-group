@@ -48,9 +48,11 @@ To find an applicant's files, open Storage > `bank-statements` in Supabase, then
 When Step 3 is submitted, `netlify/functions/sign-application.js` creates two signed PDFs in the same bucket and folder, using the same two settings:
 
 - `application-full-signed.pdf`: every field.
-- `application-lender-signed.pdf`: the same document with phone, email and monthly revenue left blank.
+- `application-lender-signed.pdf`: the same document with phone, email and monthly revenue left blank, for the partner too.
 
-`signed_app_full_path` and `signed_app_lender_path` in the Step 3 form record where they are. If an applicant signs again, the earlier copies stay in the folder with names starting `replaced-`. Birth date, addresses, ownership, credit score and the signature are only in the PDFs, not in Netlify Forms.
+Only the authorization checkbox and the owner's signature are required. Anything skipped is blank on the PDFs. A partner's details and signature are optional; when present, the PDFs have two pages.
+
+`signed_app_full_path` and `signed_app_lender_path` in the Step 3 form record where they are. If an applicant signs again, the earlier copies stay in the folder with names starting `replaced-`. Everything on Step 3 except the SSN and EIN of the main applicant is only in the PDFs, not in Netlify Forms.
 
 The text applicants agree to is in `authorization.mjs`. The page and the PDFs both use it.
 

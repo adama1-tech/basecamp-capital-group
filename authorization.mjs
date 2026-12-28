@@ -4,9 +4,10 @@ import config from './site.config.json' with { type: 'json' };
 
 export { config };
 
+// Paragraphs on the page, one block in the PDFs.
 export const authorization = [
-  `I certify that the information in this application and in any documents I provide is true, correct, and complete, and that I am authorized to sign for this business.`,
-  `I authorize ${config.tradeName} (${config.legalName}) and its third-party funding partners to review my application, bank statements, and credit profile for business funding. Copies sent to funding partners may leave out my phone number, email, and monthly revenue.`,
-  `I understand that ${config.tradeName} is a broker, not a direct funder, and that this application is not an offer or a commitment to provide funding.`,
-  `I consent to sign this application electronically under the E-SIGN Act, and I agree that my electronic signature has the same legal effect as a handwritten one.`,
+  `By signing below, the applicant and each undersigned owner certify that the information in this application and in any documents provided with it is true, correct, and complete, and that they are authorized to sign for this business.`,
+  `The applicant and each undersigned owner authorize ${config.legalName} ("Basecamp"), its funding partners, and their respective agents and assigns to request and obtain business and personal credit reports and other records relating to the applicant and the undersigned, to verify the information provided, and to share this application and supporting documents with funding partners to evaluate this business funding request. Copies sent to funding partners may leave out phone numbers, email addresses, and monthly revenue.`,
+  `The applicant and the undersigned release Basecamp, its funding partners, and any party supplying such records from liability for requesting, obtaining, or supplying them. Basecamp is a broker, not a direct funder, and this application is not an offer or a commitment to provide funding.`,
+  `I consent to sign this application electronically under the E-SIGN Act and agree that my electronic signature has the same legal effect as a handwritten one.`,
 ];
