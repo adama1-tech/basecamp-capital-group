@@ -28,6 +28,17 @@
     step2.elements.lead_id.value = leadId;
   }
 
+  // Step 3 fills these in so the applicant doesn't retype them. They stay in this browser tab.
+  function keepAnswers() {
+    var answers = {};
+    [step1, step2].forEach(function (form) {
+      new FormData(form).forEach(function (value, name) {
+        if (!/^(lead_id|bot-field|consent)$/.test(name)) answers[name] = value;
+      });
+    });
+    try { sessionStorage.setItem('bcg_answers', JSON.stringify({ lead_id: leadId, answers: answers })); } catch (e) { /* storage blocked */ }
+  }
+
   var phone = step1.elements.phone;
   function phoneDigits() { return phone.value.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, ''); }
   phone.addEventListener('input', function () { phone.setCustomValidity(''); });
@@ -90,6 +101,7 @@
     setBusy(button, true, 'Saving…');
     setIds();
     sendForm(step2).then(function () {
+      keepAnswers();
       window.location.href = '/complete-application?lead_id=' + encodeURIComponent(leadId);
     }).catch(function () {
       setBusy(button, false);

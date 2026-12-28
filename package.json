@@ -6,6 +6,7 @@
     "build": "node build.mjs"
   },
   "dependencies": {
-    "@supabase/storage-js": "^2.121.0"
+    "@supabase/storage-js": "^2.121.0",
+    "pdf-lib": "^1.17.1"
   }
 }

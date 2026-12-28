@@ -3,17 +3,18 @@
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { authorization, config } from './authorization.mjs';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 const src = join(root, 'src');
 const dist = join(root, 'dist');
 
-const config = JSON.parse(readFileSync(join(root, 'site.config.json'), 'utf8'));
 const digits = config.phone.replace(/\D/g, '');
 const values = {
   ...config,
   phoneHref: `tel:+${digits.length === 10 ? `1${digits}` : digits}`,
   emailHref: `mailto:${config.email}`,
+  authorization: authorization.map((text) => `<p>${text}</p>`).join('\n'),
   year: String(new Date().getFullYear()),
 };
 
@@ -48,6 +49,7 @@ for (const page of readdirSync(src).filter((f) => f.endsWith('.html'))) {
   writeFileSync(join(dist, page), html);
   console.log(`built ${page}`);
 }
+check(authorization.join(' '), 'signed application');
 for (const asset of ['css', 'js', 'favicon.svg']) {
   cpSync(join(src, asset), join(dist, asset), { recursive: true });
 }
