@@ -13,6 +13,7 @@
   var picker = $('statements');
   var leadId = new URLSearchParams(window.location.search).get('lead_id') || '';
   var files = []; // { file, path, percent }; path is set once the file is stored
+  var statementsLink = ''; // where Basecamp opens the files after signing in
   var busy = false;
 
   function show(id) {
@@ -124,7 +125,7 @@
     }).then(function (res) {
       if (!res.ok) throw new Error('No upload links: ' + res.status);
       return res.json();
-    }).then(function (data) { return data.uploads; })
+    }).then(function (data) { statementsLink = data.link; return data.uploads; })
       .finally(function () { clearTimeout(timer); });
   }
 
@@ -193,6 +194,7 @@
       form.elements.lead_id.value = leadId;
       form.elements.uploaded_statements.value =
         files.map(function (item) { return item.path; }).join(',') || 'none';
+      form.elements.statements_link.value = files.length ? statementsLink : 'none';
       return sendForm(form).then(finish, function () { $('submit-error').hidden = false; });
     }, function () {
       var left = files.filter(function (item) { return !item.path; }).map(function (item) { return item.file.name; });
