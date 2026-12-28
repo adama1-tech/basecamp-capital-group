@@ -71,7 +71,7 @@
       if (d.length === 10) input.value = '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6);
     });
     return function () {
-      input.setCustomValidity(input.value && tenDigits().length !== 10 ? 'Enter a 10-digit US phone number.' : '');
+      input.setCustomValidity(input.value && tenDigits().length !== 10 ? 'Enter a 10-digit phone number.' : '');
     };
   }
 
