@@ -4,7 +4,7 @@ Static site on Netlify, with Netlify Forms for leads.
 
 - **Change the phone, email or legal name:** edit `site.config.json`. Every page updates on the next deploy.
 - **Edit a page:** the files are in `src/`. The shared header and footer are in `src/partials/`.
-- **Build:** `node build.mjs` writes the finished site to `dist/`. Netlify runs this on every deploy.
+- **Build:** `npm install` once, then `node build.mjs` writes the finished site to `dist/`. Netlify runs this on every deploy.
 
 The build stops if the landing page mentions the ID numbers collected at step 3, or if any page calls an MCA a loan.
 
@@ -17,5 +17,30 @@ Each step is its own Netlify Forms submission. Match them by `lead_id`.
 | 1. Contact and consent | `/` | `lead-capture` |
 | 2. Business details | `/` | `merchant-application` |
 | 3. Final details | `/complete-application` | `complete-application` |
+
+Step 3 also records `uploaded_statements`: the storage paths of any bank statements, or `none`.
+
+## Bank statement uploads
+
+Step 3 can send PDFs straight to a private Supabase bucket. Netlify only hands out the upload links (`netlify/functions/statement-upload-url.js`). Set this up once:
+
+1. In Supabase, open the SQL Editor and run:
+
+   ```sql
+   insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+   values ('bank-statements', 'bank-statements', false, 26214400, array['application/pdf'])
+   on conflict (id) do update
+     set public = excluded.public,
+         file_size_limit = excluded.file_size_limit,
+         allowed_mime_types = excluded.allowed_mime_types;
+   ```
+
+   Don't add public access policies. The bucket needs none.
+
+2. In Netlify, add two environment variables, then redeploy:
+   - `SUPABASE_URL`: the project URL, such as `https://your-project.supabase.co`
+   - `SUPABASE_SERVICE_ROLE_KEY`: the service role key. Mark it as secret. It has full access to that Supabase project, so never put it in this repo or in a page.
+
+To find an applicant's files, open Storage > `bank-statements` in Supabase, then the folder named after their `lead_id`.
 
 Never add ad pixels or analytics to `/complete-application`.

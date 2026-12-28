@@ -1,0 +1,11 @@
+{
+  "name": "basecamp-capital-group-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@supabase/storage-js": "^2.121.0"
+  }
+}

@@ -131,6 +131,22 @@ h3:focus, main:focus { outline: none; }
 .field input:focus, .field select:focus { border-color: var(--accent); outline: 3px solid rgb(5 150 105 / .2); outline-offset: 0; border-radius: var(--radius); }
 .secure { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; font-size: 0.875rem; }
 .secure svg { flex: none; color: var(--accent-dark); }
+.uploads { position: relative; margin-bottom: 24px; }
+.uploads-label { color: var(--ink); font-size: 0.9063rem; font-weight: 500; }
+.uploads .btn-ghost[for] { margin-top: 12px; }
+.file-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.file-input:focus-visible + .btn { outline: 3px solid var(--accent); outline-offset: 2px; }
+.file-input:disabled + .btn { opacity: .55; cursor: not-allowed; }
+.file-list { margin: 14px 0 0; padding: 0; list-style: none; }
+.file-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 12px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 0.9063rem; }
+.file-list li:last-child { border-bottom: 1px solid var(--line); }
+.file-name { overflow: hidden; color: var(--ink); text-overflow: ellipsis; white-space: nowrap; }
+.file-state { grid-column: 1; font-size: 0.8125rem; }
+.file-list progress { grid-column: 1 / -1; width: 100%; height: 6px; accent-color: var(--accent); }
+.file-remove { grid-row: 1 / span 2; grid-column: 2; min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--ink); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.file-problem { color: var(--error); }
+#upload-error { margin: 14px 0 0; }
+.upload-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
 .hint { margin-top: 6px; font-size: 0.8125rem; }
 .trap { position: absolute; left: -9999px; }
 .consent { display: grid; grid-template-columns: 22px 1fr; gap: 12px; margin-bottom: 24px; font-size: 0.8438rem; line-height: 1.55; }
