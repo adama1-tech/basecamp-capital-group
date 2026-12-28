@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /complete-application
+Disallow: /complete-application/
