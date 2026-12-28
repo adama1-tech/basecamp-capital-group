@@ -43,4 +43,15 @@ Step 3 can send PDFs straight to a private Supabase bucket. Netlify only hands o
 
 To find an applicant's files, open Storage > `bank-statements` in Supabase, then the folder named after their `lead_id`.
 
+## Signed applications
+
+When Step 3 is submitted, `netlify/functions/sign-application.js` creates two signed PDFs in the same bucket and folder, using the same two settings:
+
+- `application-full-signed.pdf`: every field.
+- `application-lender-signed.pdf`: the same document with phone, email and monthly revenue left blank.
+
+`signed_app_full_path` and `signed_app_lender_path` in the Step 3 form record where they are. If an applicant signs again, the earlier copies stay in the folder with names starting `replaced-`. Birth date, addresses, ownership, credit score and the signature are only in the PDFs, not in Netlify Forms.
+
+The text applicants agree to is in `authorization.mjs`. The page and the PDFs both use it.
+
 Never add ad pixels or analytics to `/complete-application`.

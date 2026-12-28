@@ -175,7 +175,24 @@ h3:focus, main:focus { outline: none; }
 .page .panel { margin-top: 32px; }
 .saved { display: grid; grid-template-columns: 24px 1fr; gap: 12px; margin-top: 24px; padding: 16px 18px; border: 1px solid #A7F3D0; border-radius: var(--radius); background: #ECFDF5; color: var(--ink); }
 .saved svg { margin-top: 2px; }
-.page .fields { grid-template-columns: 1fr; margin-top: 0; }
+.page .fields { grid-template-columns: 1fr 1fr; margin-top: 0; }
+.wide { grid-column: 1 / -1; }
+fieldset { min-width: 0; margin: 0 0 16px; padding: 0; border: 0; }
+legend { margin-bottom: 18px; padding: 0; color: var(--ink); font-size: 1.25rem; font-weight: 600; }
+.authorization { margin-bottom: 20px; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--tint); font-size: 0.875rem; }
+.authorization p + p { margin-top: 10px; }
+.page .consent { color: var(--ink); font-size: 0.9063rem; }
+#clear-signature { padding: 0; }
+.sign-modes { display: flex; gap: 10px; margin-bottom: 14px; }
+.sign-modes label { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 14px; border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); font-weight: 500; cursor: pointer; }
+.sign-modes label:has(:checked) { border-color: var(--accent-dark); background: #ECFDF5; }
+.sign-modes input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent-dark); }
+#typed-field { margin-bottom: 14px; }
+.pad { position: relative; border: 1px solid var(--field); border-radius: var(--radius); background: #fff; }
+.pad::after { content: ''; position: absolute; right: 24px; bottom: 22%; left: 24px; border-bottom: 1px solid var(--line); pointer-events: none; }
+.pad canvas { display: block; width: 100%; height: auto; cursor: crosshair; touch-action: none; }
+.pad canvas.typed { cursor: default; touch-action: auto; }
+.pad-hint { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 16px; font-size: 0.875rem; text-align: center; pointer-events: none; user-select: none; }
 .after { margin-top: 20px; font-size: 0.9063rem; }
 .page .lead + .btn { margin-top: 28px; }
 
@@ -235,7 +252,7 @@ h3:focus, main:focus { outline: none; }
   .steps { grid-template-columns: 1fr; gap: 32px; }
   .steps li { padding: 4px 0 0 58px; }
   .steps li:not(:last-child)::after { top: 38px; left: 18px; width: 2px; height: calc(100% - 6px); }
-  .cards, .fields { grid-template-columns: 1fr; }
+  .cards, .fields, .page .fields { grid-template-columns: 1fr; }
   .form-actions .btn { padding-inline: 16px; }
   .footer-top { grid-template-columns: 1fr; }
 }
